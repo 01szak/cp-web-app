@@ -39,7 +39,7 @@ pipeline {
     stage('Checkout') {
       steps {
         echo "Environment: ${params.DEPLOY_ENV} (branch: ${GIT_BRANCH}, port: ${PORT}, app: ${APP_NAME})"
-        git branch: "${GITccc_BRANCH}",
+        git branch: "${GIT_BRANCH}",
             url: "https://github.com/01szak/cp-web-app.git"
       }
     }
