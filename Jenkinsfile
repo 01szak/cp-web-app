@@ -30,7 +30,7 @@ pipeline {
     // in future if there will be more then 1 organisations the id will be taken from the credentials as well
 
     WEB_APP_ORG_ID = "1"
-    WEB_APP_API_URL = "http://localhost:${params.DEPLOY_ENV == 'prod' ? 6000 : 6001}"
+    WEB_APP_API_URL = "http://localhost:${params.DEPLOY_ENV == 'prod' ? 6001 : 6002}"
     API_KEY_CREDENTIAL_ID = "web_app_api_key_for_orgId-${WEB_APP_ORG_ID}"
   }
 
@@ -39,7 +39,7 @@ pipeline {
     stage('Checkout') {
       steps {
         echo "Environment: ${params.DEPLOY_ENV} (branch: ${GIT_BRANCH}, port: ${PORT}, app: ${APP_NAME})"
-        git branch: "${GIT_BRANCH}",
+        git branch: "${GITccc_BRANCH}",
             url: "https://github.com/01szak/cp-web-app.git"
       }
     }
